@@ -157,7 +157,7 @@ end \
 Summary: The GNU libc libraries
 Name: glibc
 Version: %{glibcversion}
-Release: 125%{?dist}.8
+Release: 125.1%{?dist}.8
 
 # In general, GPLv2+ is used by programs, LGPLv2+ is used for
 # libraries.
@@ -896,6 +896,14 @@ Patch657: glibc-RHEL-65285-3.patch
 Patch658: glibc-RHEL-65285-4.patch
 Patch659: glibc-RHEL-65285-5.patch
 Patch660: glibc-RHEL-83524.patch
+# CVE-2026-0861 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/glibc/-/raw/34e187f9de765bcae2a222e6e90710f21ddcba67/SOURCES/glibc-RHEL-141738.patch
+Patch661: glibc-2.34-CVE-2026-0861.patch
+# CVE-2025-4802
+Patch662: glibc-2.34-CVE-2025-4802-test.patch
+# CVE-2025-4802
+Patch663: glibc-2.34-CVE-2025-4802.patch
+# CVE-2026-136270 - verbatim from Rocky Linux, Red Hat backport glibc-RHEL-316660-1.patch of upstream glibc 360590d3b233: https://git.rockylinux.org/staging/rpms/glibc/-/raw/imports/r9/glibc-2.34-290.el9_9.2/SOURCES/glibc-RHEL-316660-1.patch
+Patch664: glibc-2.34-CVE-2026-136270.patch
 
 ##############################################################################
 # Continued list of core "glibc" package information:
@@ -3055,6 +3063,11 @@ update_gconv_modules_cache ()
 %endif
 
 %changelog
+* Tue Nov 17 2026 pmp <packager@ciq.com> - 2.34-125.1.8
+- Fix CVE-2026-0861
+- Fix CVE-2025-4802
+- Fix CVE-2026-136270
+
 * Thu Apr  3 2025 Florian Weimer <fweimer@redhat.com> - 2.34-125.8
 - Re-activate rseq acceleration for sched_getcpu (RHEL-83524)
 
