@@ -157,7 +157,7 @@ end \
 Summary: The GNU libc libraries
 Name: glibc
 Version: %{glibcversion}
-Release: 168.1%{?dist}.24
+Release: 168.2%{?dist}.24
 
 # In general, GPLv2+ is used by programs, LGPLv2+ is used for
 # libraries.
@@ -1192,6 +1192,16 @@ Patch880: glibc-RHEL-114261.patch
 Patch881: glibc-RHEL-172710-1.patch
 Patch882: glibc-RHEL-172710-2.patch
 Patch883: glibc-RHEL-172710-3.patch
+# CVE-2026-0861: Rocky glibc-RHEL-141739.patch verbatim (upstream c9188d333717): https://git.rockylinux.org/staging/rpms/glibc/-/raw/imports/r9/glibc-2.34-266.el9_8/SOURCES/glibc-RHEL-141739.patch
+Patch884: glibc-2.34-CVE-2026-0861.patch
+# CVE-2026-0915: Rocky glibc-RHEL-141850.patch verbatim (upstream e56ff82d5034): https://git.rockylinux.org/staging/rpms/glibc/-/raw/imports/r9/glibc-2.34-266.el9_8/SOURCES/glibc-RHEL-141850.patch
+Patch885: glibc-2.34-CVE-2026-0915.patch
+# CVE-2025-15281: wordexp.c hunk of Rocky glibc-RHEL-142788-1.patch, test/Makefile omitted (upstream 80cc58ea2de2): https://git.rockylinux.org/staging/rpms/glibc/-/raw/imports/r9/glibc-2.34-266.el9_8/SOURCES/glibc-RHEL-142788-1.patch
+Patch886: glibc-2.34-CVE-2025-15281.patch
+# CVE-2026-5435: ns_print.c hunks of Rocky glibc-RHEL-180336-5.patch, context rebased to 2.34 (upstream ca44a6609c29): https://git.rockylinux.org/staging/rpms/glibc/-/raw/imports/r9/glibc-2.34-274.el9_8/SOURCES/glibc-RHEL-180336-5.patch
+Patch887: glibc-2.34-CVE-2026-5435.patch
+# CVE-2026-136270: Rocky glibc-RHEL-316660-1.patch verbatim (upstream 360590d3b233): https://git.rockylinux.org/staging/rpms/glibc/-/raw/imports/r9/glibc-2.34-290.el9_9.2/SOURCES/glibc-RHEL-316660-1.patch
+Patch888: glibc-2.34-CVE-2026-136270.patch
 
 ##############################################################################
 # Continued list of core "glibc" package information:
@@ -3185,6 +3195,13 @@ update_gconv_modules_cache ()
 %endif
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 2.34-168.2.24
+- Fix CVE-2026-0861
+- Fix CVE-2026-0915
+- Fix CVE-2025-15281
+- Fix CVE-2026-5435
+- Fix CVE-2026-136270
+
 * Fri Nov 13 2026 Jeff Uphoff <juphoff@ciq.com> - 2.34-168.1.24
 - CVE-2026-5450: Fix buffer overflow in scanf (RHEL-172710)
 
