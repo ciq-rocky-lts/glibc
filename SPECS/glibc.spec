@@ -157,7 +157,7 @@ end \
 Summary: The GNU libc libraries
 Name: glibc
 Version: %{glibcversion}
-Release: 125.1%{?dist}.8
+Release: 125.2%{?dist}.8
 
 # In general, GPLv2+ is used by programs, LGPLv2+ is used for
 # libraries.
@@ -904,6 +904,8 @@ Patch662: glibc-2.34-CVE-2025-4802-test.patch
 Patch663: glibc-2.34-CVE-2025-4802.patch
 # CVE-2026-136270 - verbatim from Rocky Linux, Red Hat backport glibc-RHEL-316660-1.patch of upstream glibc 360590d3b233: https://git.rockylinux.org/staging/rpms/glibc/-/raw/imports/r9/glibc-2.34-290.el9_9.2/SOURCES/glibc-RHEL-316660-1.patch
 Patch664: glibc-2.34-CVE-2026-136270.patch
+# CVE-2026-146838 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/glibc/-/raw/imports/r9/glibc-2.34-290.el9_9.3/SOURCES/glibc-RHEL-329134.patch
+Patch665: glibc-2.34-CVE-2026-146838.patch
 
 ##############################################################################
 # Continued list of core "glibc" package information:
@@ -3063,6 +3065,9 @@ update_gconv_modules_cache ()
 %endif
 
 %changelog
+* Tue Dec 22 2026 pmp <packager@ciq.com> - 2.34-125.2.8
+- Fix CVE-2026-146838
+
 * Tue Nov 17 2026 pmp <packager@ciq.com> - 2.34-125.1.8
 - Fix CVE-2026-0861
 - Fix CVE-2025-4802
