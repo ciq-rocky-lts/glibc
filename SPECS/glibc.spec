@@ -1,6 +1,6 @@
 %define glibcsrcdir glibc-2.17-c758a686
 %define glibcversion 2.17
-%define glibcrelease 326.1%{?dist}
+%define glibcrelease 326.2%{?dist}
 ##############################################################################
 # We support the following options:
 # --with/--without,
@@ -1658,6 +1658,18 @@ Patch20681: glibc-RHEL-34263-10.patch
 
 # CIQ Patches, range begins at 3000
 Patch30000: CVE-2021-35942.patch
+Patch30001: CVE-2009-5155.patch
+Patch30002: CVE-2020-1752.patch
+Patch30003: CVE-2021-3999.patch
+# Prerequisite for CVE-2022-23218 and CVE-2022-23219
+Patch30004: glibc-sockaddr_un_set.patch
+Patch30005: CVE-2022-23218.patch
+Patch30006: CVE-2022-23219.patch
+Patch30007: CVE-2025-4802.patch
+Patch30008: CVE-2026-84243.patch
+Patch30009: CVE-2026-86805-CVE-2026-95818.patch
+Patch30010: CVE-2026-136270.patch
+Patch30011: CVE-2026-146838.patch
 ##############################################################################
 # End of glibc patches.
 ##############################################################################
@@ -3045,6 +3057,17 @@ package or when debugging this package.
 
 # CIQ patch range begins at 30000
 %patch -P 30000 -p1
+%patch -P 30001 -p1
+%patch -P 30002 -p1
+%patch -P 30003 -p1
+%patch -P 30004 -p1
+%patch -P 30005 -p1
+%patch -P 30006 -p1
+%patch -P 30007 -p1
+%patch -P 30008 -p1
+%patch -P 30009 -p1
+%patch -P 30010 -p1
+%patch -P 30011 -p1
 
 ##############################################################################
 # %%prep - Additional prep required...
@@ -4232,6 +4255,19 @@ rm -f *.filelist*
 %endif
 
 %changelog
+* Wed Dec 30 2026 Jeff Uphoff <juphoff@ciq.com> - 2.17-326.2.3
+- Fix CVE-2009-5155: regcomp: reject invalid back-references in alternatives
+- Fix CVE-2020-1752: glob: use-after-free when expanding ~user
+- Fix CVE-2021-3999: getcwd: off-by-one buffer underflow and overflow with size 1
+- Fix CVE-2022-23218: sunrpc: buffer overflow in svcunix_create
+- Fix CVE-2022-23219: sunrpc: buffer overflow in clnt_create for "unix"
+- Fix CVE-2025-4802: elf: static setuid programs honor LD_LIBRARY_PATH
+- Fix CVE-2026-84243: intl: directory traversal via LANGUAGE
+- Fix CVE-2026-86805: elf: AT_SECURE programs may load untrusted code via $ORIGIN
+- Fix CVE-2026-95818: elf: buffer overflow in $ORIGIN processing
+- Fix CVE-2026-136270: intl: ignore OUTPUT_CHARSET in AT_SECURE programs
+- Fix CVE-2026-146838: localedata: wrong MB_CUR_MAX for CP1255 and CP1258
+
 * Fri Nov  1 2024 Matt Hink <mhink@ciq.com> - 2.17-326.1.3
 - Fix CVE-2021-35942
 
