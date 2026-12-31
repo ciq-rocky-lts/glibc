@@ -1,6 +1,6 @@
 %define glibcsrcdir glibc-2.28
 %define glibcversion 2.28
-%define glibcrelease 225%{?dist}
+%define glibcrelease 225.1%{?dist}
 # Pre-release tarballs are pulled in from git using a command that is
 # effectively:
 #
@@ -1044,6 +1044,25 @@ Patch855: CVE-2024-33600-nscd-Avoid-null-pointer-crashes.patch
 # From branch release/2.34/master
 # Using int may give false results for future dates (timeouts after the year 2028).
 Patch856: CVE-2024-33601-CVE-2024-33602.patch
+# Patches 857 to 873 are from Red Hat's RHEL 8.10 glibc-2.28-251.el8_10.55.1.
+# The CVE-2025-4802 fix is in Patch859, the others in that series are for tests.
+Patch857: CVE-2025-4802-1.patch
+Patch858: CVE-2025-4802-2.patch
+Patch859: CVE-2025-4802-3.patch
+Patch860: CVE-2025-4802-4.patch
+Patch861: CVE-2025-4802-5.patch
+Patch862: CVE-2025-4802-6.patch
+Patch863: CVE-2025-4802-7.patch
+Patch864: CVE-2025-4802-8.patch
+Patch865: CVE-2025-4802-9.patch
+Patch866: CVE-2026-86805-CVE-2026-95818-1.patch
+Patch867: CVE-2026-86805-CVE-2026-95818-2.patch
+Patch868: CVE-2026-86805-CVE-2026-95818-3.patch
+Patch869: CVE-2026-84243.patch
+Patch870: CVE-2026-136270-1.patch
+Patch871: CVE-2026-136270-2.patch
+Patch872: CVE-2026-136270-3.patch
+Patch873: CVE-2026-146838.patch
 
 ##############################################################################
 # Continued list of core "glibc" package information:
@@ -2874,6 +2893,14 @@ fi
 %files -f compat-libpthread-nonshared.filelist -n compat-libpthread-nonshared
 
 %changelog
+* Thu Dec 31 2026 Jeff Uphoff <juphoff@ciq.com> - 2.28-225.1.7
+- Fix CVE-2025-4802: static setuid programs may search LD_LIBRARY_PATH in dlopen
+- Fix CVE-2026-86805: $ORIGIN privilege escalation in AT_SECURE programs
+- Fix CVE-2026-95818: buffer overflow in dynamic linker $ORIGIN processing
+- Fix CVE-2026-84243: directory traversal via the LANGUAGE environment variable
+- Fix CVE-2026-136270: ignore OUTPUT_CHARSET in AT_SECURE programs
+- Fix CVE-2026-146838: incorrect MB_CUR_MAX for the yi_US locale
+
 * Fri May  3 2024 Matt Hink <mhink@ciq.com> - 2.28-225.7
 - CVE-2024-2961, CVE-2024-33599, CVE-2024-33600, CVE-2024-33601, CVE-2024-33602
 
